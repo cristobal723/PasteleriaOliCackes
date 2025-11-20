@@ -1,0 +1,2759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oli Cakes</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --color-primario: #E91E63;
+      --color-secundario: #4CAF50;
+      --color-acento: #FFC107;
+      --color-fondo: #FFF9F9;
+      --color-texto: #333333;
+    }
+   
+    body {
+      background-color: var(--color-fondo);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--color-texto);
+    }
+   
+    .navbar {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario)) !important;
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+   
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+   
+    .btn-primary {
+      background-color: var(--color-primario);
+      border-color: var(--color-primario);
+      border-radius: 6px;
+      padding: 0.5rem 1.25rem;
+      transition: all 0.3s ease;
+    }
+   
+    .btn-primary:hover {
+      background-color: #D81B60;
+      border-color: #D81B60;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+   
+    .hero {
+      background: linear-gradient(rgba(233, 30, 99, 0.85), rgba(76, 175, 80, 0.8)),
+                 url('blob:https://web.whatsapp.com/8c979db3-eb54-40ab-ae64-9e1dba56d792');
+      background-size: cover;
+      background-position: center;
+      padding: 2.5rem 0;
+      color: white;
+      border-radius: 0 0 15px 15px;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+   
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="blob:https://web.whatsapp.com/8c979db3-eb54-40ab-ae64-9e1dba56d792" viewBox="0 0 100 100" fill="white" opacity="0.1"><path d="M20,20 C40,0 60,0 80,20 C100,40 100,60 80,80 C60,100 40,100 20,80 C0,60 0,40 20,20 Z"/></svg>');
+      background-size: 100px;
+      animation: float 20s infinite linear;
+    }
+   
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-100px) rotate(360deg); }
+    }
+   
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+   
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+   
+    .product-card {
+      border-top: 3px solid var(--color-primario);
+    }
+   
+    .product-img {
+      height: 170px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+   
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+   
+    .cart-badge {
+      position: relative;
+    }
+   
+    .cart-badge .badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+    }
+   
+    .whatsapp-btn {
+      background-color: #25D366;
+      border-color: #25D366;
+      border-radius: 6px;
+      padding: 0.5rem 1.25rem;
+      transition: all 0.3s ease;
+    }
+   
+    .whatsapp-btn:hover {
+      background-color: #128C7E;
+      border-color: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+   
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+   
+    .section-title {
+      color: var(--color-primario);
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+   
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--color-primario);
+    }
+   
+    .compact-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+   
+    .compact-padding {
+      padding: 1rem;
+    }
+   
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+   
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+   
+    
+    .confirmation-modal .modal-header {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+      color: white;
+    }
+   
+    
+    .btn:focus, .form-control:focus {
+      box-shadow: 0 0 0 0.25rem rgba(233, 30, 99, 0.25);
+    }
+   
+    /* Indicador de carga */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+   
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+   
+    /* Estilos para el toast de notificación */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1055;
+    }
+   
+    .custom-toast {
+      background-color: white;
+      border-left: 4px solid var(--color-primario);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+   
+        .login-modal .modal-header {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+      color: white;
+    }
+   
+    .login-modal .modal-content {
+      border-radius: 1rem;
+    }
+   
+    .login-modal .feature-icon {
+      color: var(--color-primario);
+      font-size: 1.5rem;
+    }
+   
+    .login-modal .logo-text {
+      color: var(--color-primario);
+      font-weight: 700;
+    }
+   
+    .login-modal .role-btn {
+      background-color: white;
+      border: 1px solid #dee2e6;
+      color: #495057;
+      transition: all 0.3s;
+    }
+   
+    .login-modal .role-btn:hover, .login-modal .role-btn.active {
+      background-color: var(--color-primario);
+      color: white;
+      border-color: var(--color-primario);
+    }
+   
+    
+    .payment-method {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+   
+    .payment-method:hover {
+      border-color: var(--color-primario);
+      background-color: rgba(233, 30, 99, 0.05);
+    }
+   
+    .payment-method.selected {
+      border-color: var(--color-primario);
+      background-color: rgba(233, 30, 99, 0.1);
+    }
+   
+    .payment-icon {
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+      color: var(--color-primario);
+    }
+   
+    .payment-details {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+    }
+   
+    .payment-method.selected .payment-details {
+      display: block;
+    }
+   
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+   
+    .step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #e9ecef;
+      z-index: 1;
+    }
+   
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+   
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+   
+    .step.active .step-number {
+      background-color: var(--color-primario);
+      color: white;
+    }
+   
+    .step.completed .step-number {
+      background-color: var(--color-secundario);
+      color: white;
+    }
+   
+    .step-label {
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    /* Estilos para el dashboard */
+    .dashboard-container {
+      display: none;
+    }
+   
+    .dashboard-card {
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+   
+    .dashboard-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+   
+    .stats-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--color-primario);
+    }
+   
+    .user-menu {
+      position: relative;
+    }
+   
+    .admin-only {
+      border-left: 4px solid #dc3545;
+    }
+   
+    .admin-badge {
+      background-color: #dc3545;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+    }
+   
+    /* Estilos para tablas */
+    .table-actions .btn {
+      padding: 0.25rem 0.5rem;
+      margin: 0 0.1rem;
+    }
+   
+    .stock-low {
+      background-color: #fff3cd !important;
+    }
+   
+    .stock-out {
+      background-color: #f8d7da !important;
+    }
+   
+    .venta-completada {
+      background-color: #d1edff !important;
+    }
+   
+    .venta-pendiente {
+      background-color: #fff3cd !important;
+    }
+   
+    .venta-cancelada {
+      background-color: #f8d7da !important;
+    }
+
+    /* Etiquetas para restricciones alimentarias */
+    .etiqueta-restriccion {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 10px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .sin-lactosa {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .sin-gluten {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .diabetico {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .sin-frutos-secos {
+      background-color: #fce4ec;
+      color: #c2185b;
+    }
+    
+
+    .product-modal .modal-header {
+      background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+      color: white;
+    }
+    
+    .product-modal .modal-body {
+      padding: 1.5rem;
+    }
+    
+    .product-modal .product-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    
+    .product-modal .price-info {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .product-modal .price-unit {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color-primario);
+    }
+    
+    .product-modal .price-dozen {
+      font-size: 1.1rem;
+      color: var(--color-secundario);
+      margin-top: 0.5rem;
+    }
+    
+    .product-modal .description {
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+    
+    .product-modal .restrictions {
+      margin-top: 1rem;
+    }
+    
+    .product-title {
+      cursor: pointer;
+    }
+    
+    .product-title:hover {
+      color: var(--color-primario);
+    }
+  </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-house-heart me-2"></i>Oli Cakes
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Nuestra Historia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Pedidos</a></li>
+        </ul>
+        <div class="d-flex">
+          <a href="#" class="cart-badge me-3" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-cart3 text-white" style="font-size: 1.4rem;"></i>
+            <span class="badge bg-warning text-dark" id="cartCount">0</span>
+          </a>
+          <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <i class="bi bi-person-circle me-1"></i>Acceso Empleados
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top d-none" id="employeeNavbar" style="background: linear-gradient(135deg, #2c3e50, #34495e) !important;">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-speedometer2 me-2"></i>Panel Oli Cakes
+      </a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" onclick="showDashboard('inicio')">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showDashboard('pedidos')">Pedidos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showDashboard('inventario')">Inventario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showDashboard('clientes')">Clientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showDashboard('reportes')">Reportes</a></li>
+          <li class="nav-item admin-only-item d-none"><a class="nav-link" href="#" onclick="showDashboard('stock')">Stock <span class="admin-badge">Admin</span></a></li>
+          <li class="nav-item admin-only-item d-none"><a class="nav-link" href="#" onclick="showDashboard('ventas')">Ventas <span class="admin-badge">Admin</span></a></li>
+        </ul>
+        <div class="d-flex align-items-center user-menu">
+          <span class="text-white me-3" id="userWelcome">Bienvenido</span>
+          <div class="dropdown">
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle me-2"></i>
+              <span id="currentUser"></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" onclick="showDashboard('perfil')"><i class="bi bi-person me-2"></i>Mi Perfil</a></li>
+              <li><a class="dropdown-item" href="#" onclick="showDashboard('configuracion')"><i class="bi bi-gear me-2"></i>Configuración</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div id="mainContent">
+    <!-- Hero section -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-5 fw-bold mb-3">Dulces Hechos en Casa</h1>
+            <p class="lead mb-3 compact-text">Pyme familiar con el sabor de hogar. Cada producto hecho con amor y ingredientes de calidad.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="#productos" class="btn btn-primary">Ver Productos</a>
+              <a href="#contacto" class="btn btn-outline-light">Hacer Pedido</a>
+              <a href="https://wa.me/56912345678?text=Hola%20OliCakes,%20me%20interesa%20hacer%20un%20pedido" class="btn whatsapp-btn" target="_blank">
+                <i class="bi bi-whatsapp me-1"></i>Contactar
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="https://scontent.fscl38-1.fna.fbcdn.net/v/t39.30808-6/502888017_10237240608292517_6812396562158381700_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeHPO3iZQ5rq3yV5nh-2D1RkV4dKQo6pRcdXh0pCjqlFxx3UrTn1SERrc0_vZVfKBt7mHfvrZ6kLS6Zf8FxlfkLh&_nc_ohc=wphVG2Kfp1oQ7kNvwFiUHsQ&_nc_oc=Adm-db85LZOBbR6SyWcVlY4Q_KKCsc279EXj5fS6quENc7UxYnlPEmJWouOCilf9AWo&_nc_zt=23&_nc_ht=scontent.fscl38-1.fna&_nc_gid=p-fhWaTye66aLq5lGYcucQ&oh=00_Afhh014qrv4foGMvt5VikDHbgPUQsjXx4jTdQnChqjlhFg&oe=6923F684"
+                 alt="Oli Cakes" class="img-fluid rounded shadow" width= "180" ; height = "180" ;>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="about" class="py-4">
+      <div class="container">
+        <div class="row align-items-center fade-in">
+          <div class="col-md-6">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <p class="compact-text mb-3">Oli Cakes nació durante la pandemia. Lo que empezó como una ayuda para la familia, se convirtió en un emprendimiento que lleva alegría a cada celebración.</p>
+            <p class="compact-text mb-3">Trabajamos desde nuestro hogar, cuidando cada detalle como si fuera para nuestra propia familia.</p>
+            <ul class="list-unstyled compact-text">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ingredientes de calidad</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Elaboración artesanal</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Pedidos con 48h de anticipación</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Retiro en domicilio</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <img src="https://scontent.fscl38-1.fna.fbcdn.net/v/t39.30808-6/506067434_10237439061213716_2131075274017994793_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeEBtx7JAizKdZ_Ss410ej-YP9xjUo414L8_3GNSjjXgv8l2iHx9YVAKaVPnYQlCfpTWce9Y4NXJZfjzY24ID27e&_nc_ohc=jE2jjVnSzrQQ7kNvwG_1HwI&_nc_oc=AdlLcdkoR9OdrAE_p2NtOmZLWZyj5tsoCrG6Hwr8poDc_dUTaUqOjPbgX5XBqDSLBus&_nc_zt=23&_nc_ht=scontent.fscl38-1.fna&_nc_gid=ZG2rCAm3C2VMvzBLNMk83Q&oh=00_AfgUsN4uCGuXf0id7E3bgO4FHvYgVzYnzRU2-GlL5FJcvw&oe=6923CD59"
+                 alt="Pyme" class="img-fluid rounded shadow" width= "300"; height= "300"; >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section id="productos" class="py-4 bg-light">
+      <div class="container">
+        <h2 class="section-title text-center">Nuestros Productos Caseros</h2>
+        <div class="row g-3" id="productosGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h2 class="section-title">Haz tu Pedido</h2>
+            <ul class="list-unstyled compact-text">
+              <li class="mb-2"><i class="bi bi-whatsapp text-primary me-2"></i><strong>WhatsApp:</strong> +56 9 90970147</li>
+              <li class="mb-2"><i class="bi bi-instagram text-primary me-2"></i><strong>Instagram:</strong> @oli_cakes</li>
+              <li class="mb-2"><i class="bi bi-clock-fill text-primary me-2"></i><strong>Horario:</strong> Lunes a Sábado 9:00-18:00</li>
+              <li class="mb-3"><i class="bi bi-truck text-primary me-2"></i><strong>Retiro:</strong> Domicilio familiar (coordenadas por WhatsApp)</li>
+            </ul>
+            <div class="alert alert-info compact-text">
+              <i class="bi bi-info-circle me-2"></i>
+              <strong>Importante:</strong> Todos los pedidos requieren 48 horas de anticipación. Trabajamos por encargo.
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5 class="mb-3">Solicita tu Pedido</h5>
+            <form id="pedidoForm">
+              <div class="row g-2 mb-2">
+                <div class="col-md-6">
+                  <input type="text" class="form-control form-control-sm" placeholder="Nombre" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="tel" class="form-control form-control-sm" placeholder="WhatsApp" required>
+                </div>
+              </div>
+              <div class="mb-2">
+                <select class="form-control form-control-sm" required>
+                  <option value="">Selecciona producto</option>
+                  <option>Cupcakes Normales -$1.500 c/u </option>
+                  <option>Cupcakes relleno - $2.500 c/u </option>
+                  <option>Cupcakes Decorados- $3.500 c/u </option>
+                  <option>Pie de limon - $ 9.500</option>
+                  <option>Pizza Brownie - $12.000</option>
+                  <option>Torta oreo - $16.500</option>
+                  <option>Torta oreo nutella + manjar - $16.000</option>
+                  <option>Mini pie´s - $2.000 c/u por docena 10.000</option>
+                  <option>12 Galletitas Brownie - $8.000</option>
+                  <option>Brownie - $12.000</option>
+                  <option>Muffins S/L - $3.000</option>
+                  <option>Cajita Armable - $13.000</option>
+                  <option>Cajita Sopresa OP1- $15.000</option>
+                  <option>Cajita Sopresa OP2- $20.000</option>
+                  <option>Cajita Sopresa OP3- $25.000</option>
+                  <option>Muffins Veganos- $3.000</option>
+                  <option>Caja Cupcakes(S/L,S/G,S/A,S/F.S)- $9.000</option>
+                  <option>Tortas a pedido- $25.000</option>
+                  <option>Tortas a pedido- $25.000</option>
+                  <option>Tortas a pedido- $25.000</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <input type="date" class="form-control form-control-sm" placeholder="Fecha de entrega" required>
+              </div>
+              <div class="mb-2">
+                <textarea class="form-control form-control-sm" rows="3" placeholder="Detalles especiales (alergias, decoración, etc.)"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm w-100">Enviar Solicitud</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <p class="mb-0 compact-text">
+              <i class="bi bi-house-heart me-1"></i>
+              Oli Cakes - Emprendimiento Familiar 2020
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <small class="compact-text">Dulces momentos hechos con amor</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dashboard para Empleados -->
+  <div id="dashboardContent" class="dashboard-container">
+    <div class="container-fluid py-4">
+      <!-- Dashboard Inicio -->
+      <div id="dashboard-inicio" class="dashboard-section">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Panel de Control</h2>
+            <p class="text-muted">Bienvenido al sistema de gestión de Oli Cakes</p>
+          </div>
+        </div>
+       
+        <div class="row g-4 mb-4">
+          <div class="col-md-3">
+            <div class="card dashboard-card h-100 text-center">
+              <div class="card-body">
+                <i class="bi bi-cart-check feature-icon text-primary"></i>
+                <h5 class="card-title">Pedidos Hoy</h5>
+                <div class="stats-number">12</div>
+                <p class="text-muted small">+2 vs ayer</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card dashboard-card h-100 text-center">
+              <div class="card-body">
+                <i class="bi bi-currency-dollar feature-icon text-success"></i>
+                <h5 class="card-title">Ingresos</h5>
+                <div class="stats-number">$245.800</div>
+                <p class="text-muted small">Este mes</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card dashboard-card h-100 text-center">
+              <div class="card-body">
+                <i class="bi bi-people feature-icon text-info"></i>
+                <h5 class="card-title">Clientes</h5>
+                <div class="stats-number">48</div>
+                <p class="text-muted small">Activos</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card dashboard-card h-100 text-center">
+              <div class="card-body">
+                <i class="bi bi-clock-history feature-icon text-warning"></i>
+                <h5 class="card-title">Pendientes</h5>
+                <div class="stats-number">5</div>
+                <p class="text-muted small">Por preparar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-8">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Pedidos Recientes</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th># Pedido</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Fecha Entrega</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>OLI-0012</td>
+                        <td>María González</td>
+                        <td>Caja sorpresa Op3</td>
+                        <td>25/11/2025</td>
+                        <td><span class="badge bg-warning">En preparación</span></td>
+                      </tr>
+                      <tr>
+                        <td>OLI-0011</td>
+                        <td>Carlos López</td>
+                        <td>Cupcakes Decorados</td>
+                        <td>24/11/2025</td>
+                        <td><span class="badge bg-success">Listo</span></td>
+                      </tr>
+                      <tr>
+                        <td>OLI-0010</td>
+                        <td>Ana Martínez</td>
+                        <td>Pie de Limón</td>
+                        <td>24/11/2025</td>
+                        <td><span class="badge bg-info">Entregado</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Productos Populares</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Cupcakes Decorados
+                    <span class="badge bg-primary rounded-pill">15</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Torta Oreo/Manjar
+                    <span class="badge bg-primary rounded-pill">12</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Pie de Limón
+                    <span class="badge bg-primary rounded-pill">8</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Pizza Brownie
+                    <span class="badge bg-primary rounded-pill">7</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="dashboard-stock" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Gestión de Stock</h2>
+            <p class="text-muted">Control completo del inventario de productos</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Productos en Stock</h5>
+                <div>
+                  <button class="btn btn-primary btn-sm me-2" onclick="agregarProducto()">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar Producto
+                  </button>
+                  <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download me-1"></i>Exportar
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Restricciones</th>
+                        <th>Stock Actual</th>
+                        <th>Stock Mínimo</th>
+                        <th>Estado</th>
+                        <th>Última Actualización</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaStock">
+                      
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Alertas de Stock</h5>
+              </div>
+              <div class="card-body" id="alertasStock">
+               
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Movimientos Recientes</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Entrada - Azúcar</h6>
+                      <small class="text-muted">Hoy</small>
+                    </div>
+                    <p class="mb-1">+10 kg - Proveedor: DulceChile</p>
+                  </div>
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Salida - Harina</h6>
+                      <small class="text-muted">Ayer</small>
+                    </div>
+                    <p class="mb-1">-5 kg - Producción: Cupcakes</p>
+                  </div>
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Ajuste - Mantequilla</h6>
+                      <small class="text-muted">23/11</small>
+                    </div>
+                    <p class="mb-1">+2 kg - Corrección inventario</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="dashboard-ventas" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Reporte de Ventas</h2>
+            <p class="text-muted">Historial completo de todas las ventas realizadas</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Todas las Ventas</h5>
+                <div class="d-flex gap-2">
+                  <input type="date" class="form-control form-control-sm" id="fechaDesde">
+                  <input type="date" class="form-control form-control-sm" id="fechaHasta">
+                  <button class="btn btn-primary btn-sm">
+                    <i class="bi bi-filter me-1"></i>Filtrar
+                  </button>
+                  <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download me-1"></i>Exportar
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th># Venta</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Productos</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                        <th>Método Pago</th>
+                        <th>Estado</th>
+                        <th>Vendedor</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="venta-completada">
+                        <td>VENTA-0125</td>
+                        <td>25/11/2025</td>
+                        <td>María González</td>
+                        <td>Caja sorpresa Op3</td>
+                        <td>2</td>
+                        <td>$50.000</td>
+                        <td>Transferencia</td>
+                        <td><span class="badge bg-success">Completada</span></td>
+                        <td>Sistema Web</td>
+                      </tr>
+                      <tr class="venta-pendiente">
+                        <td>VENTA-0124</td>
+                        <td>24/11/2025</td>
+                        <td>Carlos López</td>
+                        <td>Cupcakes Decorados (6 und)</td>
+                        <td>4 cajas </td>
+                        <td>$36.000</td>
+                        <td>Efectivo</td>
+                        <td><span class="badge bg-warning">Pendiente</span></td>
+                        <td>Ana Martínez</td>
+                      </tr>
+                      <tr class="venta-completada">
+                        <td>VENTA-0123</td>
+                        <td>24/11/2025</td>
+                        <td>Ana Rodríguez</td>
+                        <td>Pie de Limón, Brownie</td>
+                        <td>2, 2</td>
+                        <td>$21.500</td>
+                        <td>Débito</td>
+                        <td><span class="badge bg-success">Completada</span></td>
+                        <td>Sistema Web</td>
+                      </tr>
+                      <tr class="venta-completada">
+                        <td>VENTA-0122</td>
+                        <td>23/11/2025</td>
+                        <td>Roberto Silva</td>
+                        <td>Cajita Sorpresa OP3</td>
+                        <td>1</td>
+                        <td>$25.000</td>
+                        <td>Crédito</td>
+                        <td><span class="badge bg-success">Completada</span></td>
+                        <td>Carlos López</td>
+                      </tr>
+                      <tr class="venta-cancelada">
+                        <td>VENTA-0121</td>
+                        <td>22/11/2025</td>
+                        <td>Laura Méndez</td>
+                        <td>Torta Oreo/Manjar</td>
+                        <td>2</td>
+                        <td>$33.000</td>
+                        <td>-</td>
+                        <td><span class="badge bg-danger">Pendiente</span></td>
+                        <td>Sistema Web</td>
+                      </tr>
+                      <tr class="venta-completada">
+                        <td>VENTA-0120</td>
+                        <td>21/11/2025</td>
+                        <td>Diego Castillo</td>
+                        <td>Pizza Brownie, caja de cupcakes</td>
+                        <td>3, 3</td>
+                        <td>$63.000</td>
+                        <td>Transferencia</td>
+                        <td><span class="badge bg-success">Completada</span></td>
+                        <td>Ana Martínez</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card dashboard-card text-center">
+              <div class="card-body">
+                <i class="bi bi-currency-dollar feature-icon text-success"></i>
+                <h5 class="card-title">Ventas del Mes</h5>
+                <div class="stats-number">$250.000</div>
+                <p class="text-muted">+15% vs mes anterior</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card dashboard-card text-center">
+              <div class="card-body">
+                <i class="bi bi-cart-check feature-icon text-primary"></i>
+                <h5 class="card-title">Total Ventas</h5>
+                <div class="stats-number">48</div>
+                <p class="text-muted">Este mes</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card dashboard-card text-center">
+              <div class="card-body">
+                <i class="bi bi-graph-up feature-icon text-info"></i>
+                <h5 class="card-title">Ticket Promedio</h5>
+                <div class="stats-number">$12.290</div>
+                <p class="text-muted">Por venta</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Métodos de Pago</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Transferencia
+                    <span class="badge bg-primary rounded-pill">18</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Efectivo
+                    <span class="badge bg-success rounded-pill">15</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Tarjeta Débito
+                    <span class="badge bg-info rounded-pill">8</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Tarjeta Crédito
+                    <span class="badge bg-warning rounded-pill">7</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Productos Más Vendidos</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Cupcakes Decorados
+                    <span class="badge bg-primary rounded-pill">28 ventas</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Torta Oreo/Manjar
+                    <span class="badge bg-primary rounded-pill">22 ventas</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Pie de Limón
+                    <span class="badge bg-primary rounded-pill">18 ventas</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Pizza Brownie
+                    <span class="badge bg-primary rounded-pill">15 ventas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="dashboard-pedidos" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Gestión de Pedidos</h2>
+            <p class="text-muted">Administra y realiza seguimiento de todos los pedidos</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Todos los Pedidos</h5>
+                <div class="d-flex gap-2">
+                  <select class="form-control form-control-sm" id="filtroEstado">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en-preparacion">En preparación</option>
+                    <option value="listo">Listo</option>
+                    <option value="entregado">Entregado</option>
+                    <option value="cancelado">Cancelado</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm">
+                    <i class="bi bi-filter me-1"></i>Filtrar
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th># Pedido</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>OLI-0015</td>
+                        <td>26/11/2025</td>
+                        <td>Laura Torres</td>
+                        <td>torta oreo, Cupcakes sin gluten</td>
+                        <td>$35.000</td>
+                        <td><span class="badge bg-warning">En preparación</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i></button>
+                          <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>OLI-0014</td>
+                        <td>25/11/2025</td>
+                        <td>Carlos Méndez</td>
+                        <td>Brownie sin azucar, Galletas sin frutos secos</td>
+                        <td>$45.000</td>
+                        <td><span class="badge bg-info">Listo</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-check-lg"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>OLI-0013</td>
+                        <td>25/11/2025</td>
+                        <td>Ana Silva</td>
+                        <td>Pie de limón sin gluten</td>
+                        <td>$15.000</td>
+                        <td><span class="badge bg-success">Entregado</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Estadísticas de Pedidos</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Pendientes
+                    <span class="badge bg-warning rounded-pill">8</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    En preparación
+                    <span class="badge bg-info rounded-pill">12</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Listos para entrega
+                    <span class="badge bg-success rounded-pill">5</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Entregados (este mes)
+                    <span class="badge bg-primary rounded-pill">47</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Pedidos Urgentes</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">OLI-0015 - Laura Torres</h6>
+                      <small class="text-danger">Hoy</small>
+                    </div>
+                    <p class="mb-1">torta oreo</p>
+                  </div>
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">OLI-0016 - Roberto Díaz</h6>
+                      <small class="text-warning">Mañana</small>
+                    </div>
+                    <p class="mb-1">Cupcakes sin gluten x 2 docenas</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="dashboard-inventario" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Control de Inventario</h2>
+            <p class="text-muted">Gestión de ingredientes y materias primas</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Ingredientes en Stock</h5>
+                <div>
+                  <button class="btn btn-primary btn-sm me-2">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar Ingrediente
+                  </button>
+                  <button class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-download me-1"></i>Exportar
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Ingrediente</th>
+                        <th>Categoría</th>
+                        <th>Stock Actual</th>
+                        <th>Unidad</th>
+                        <th>Stock Mínimo</th>
+                        <th>Proveedor</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Harina de trigo</td>
+                        <td>Harinas</td>
+                        <td>25 kg</td>
+                        <td>kg</td>
+                        <td>10 kg</td>
+                        <td>Molinos Chile</td>
+                        <td><span class="badge bg-success">Disponible</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-down-up"></i></button>
+                        </td>
+                      </tr>
+                      <tr class="stock-low">
+                        <td>Harina de almendras</td>
+                        <td>Harinas especiales</td>
+                        <td>3 kg</td>
+                        <td>kg</td>
+                        <td>5 kg</td>
+                        <td>Natural Foods</td>
+                        <td><span class="badge bg-warning">Stock Bajo</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-down-up"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Eritritol</td>
+                        <td>Endulzantes</td>
+                        <td>8 kg</td>
+                        <td>kg</td>
+                        <td>3 kg</td>
+                        <td>Dulce Natural</td>
+                        <td><span class="badge bg-success">Disponible</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-down-up"></i></button>
+                        </td>
+                      </tr>
+                      <tr class="stock-out">
+                        <td>Leche de almendras</td>
+                        <td>Lácteos alternativos</td>
+                        <td>0 L</td>
+                        <td>L</td>
+                        <td>5 L</td>
+                        <td>Veggie Market</td>
+                        <td><span class="badge bg-danger">Sin Stock</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-down-up"></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Categorías de Ingredientes</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Harinas tradicionales
+                    <span class="badge bg-primary rounded-pill">8</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Harinas especiales (sin gluten)
+                    <span class="badge bg-success rounded-pill">6</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Endulzantes alternativos
+                    <span class="badge bg-info rounded-pill">4</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Lácteos y alternativas
+                    <span class="badge bg-warning rounded-pill">7</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Próximos Vencimientos</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Leche de coco</h6>
+                      <small class="text-danger">5 días</small>
+                    </div>
+                    <p class="mb-1">Vence: 30/11/2025</p>
+                  </div>
+                  <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Mantequilla de maní</h6>
+                      <small class="text-warning">12 días</small>
+                    </div>
+                    <p class="mb-1">Vence: 07/12/2025</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div id="dashboard-clientes" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Gestión de Clientes</h2>
+            <p class="text-muted">Administra la información de tus clientes</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Lista de Clientes</h5>
+                <div class="d-flex gap-2">
+                  <input type="text" class="form-control form-control-sm" placeholder="Buscar cliente...">
+                  <button class="btn btn-primary btn-sm">
+                    <i class="bi bi-search me-1"></i>Buscar
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Contacto</th>
+                        <th>Último Pedido</th>
+                        <th>Total Pedidos</th>
+                        <th>Preferencias</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>María González</td>
+                        <td>maria@email.com<br>+56912345678</td>
+                        <td>25/11/2025</td>
+                        <td>8 pedidos</td>
+                        <td><span class="badge bg-info">Sin lactosa</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-whatsapp"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Carlos López</td>
+                        <td>carlos@email.com<br>+56987654321</td>
+                        <td>24/11/2025</td>
+                        <td>12 pedidos</td>
+                        <td><span class="badge bg-success">Sin gluten</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-whatsapp"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Ana Silva</td>
+                        <td>ana@email.com<br>+56955556666</td>
+                        <td>23/11/2025</td>
+                        <td>5 pedidos</td>
+                        <td><span class="badge bg-warning">Diabético</span></td>
+                        <td class="table-actions">
+                          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                          <button class="btn btn-sm btn-outline-success"><i class="bi bi-whatsapp"></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Clientes Frecuentes</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Carlos López
+                    <span class="badge bg-primary rounded-pill">12 pedidos</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    María González
+                    <span class="badge bg-primary rounded-pill">8 pedidos</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Roberto Díaz
+                    <span class="badge bg-primary rounded-pill">6 pedidos</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Laura Torres
+                    <span class="badge bg-primary rounded-pill">5 pedidos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Preferencias Alimentarias</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin lactosa
+                    <span class="badge bg-info rounded-pill">15 clientes</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin gluten
+                    <span class="badge bg-success rounded-pill">12 clientes</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Diabéticos
+                    <span class="badge bg-warning rounded-pill">8 clientes</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin frutos secos
+                    <span class="badge bg-danger rounded-pill">5 clientes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección Reportes -->
+      <div id="dashboard-reportes" class="dashboard-section d-none">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="section-title">Reportes y Estadísticas</h2>
+            <p class="text-muted">Análisis detallado del desempeño del negocio</p>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Ventas por Categoría</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Productos tradicionales
+                    <span class="badge bg-primary rounded-pill">$180.500</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin lactosa
+                    <span class="badge bg-info rounded-pill">$45.200</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin gluten
+                    <span class="badge bg-success rounded-pill">$38.700</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Para diabéticos
+                    <span class="badge bg-warning rounded-pill">$22.100</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Sin frutos secos
+                    <span class="badge bg-danger rounded-pill">$15.300</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Productos Más Rentables</h5>
+              </div>
+              <div class="card-body">
+                <div class="list-group list-group-flush">
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Tortas oreo
+                    <span class="badge bg-success rounded-pill">45% margen</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Cupcakes Decorados
+                    <span class="badge bg-success rounded-pill">42% margen</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Caja sorpresa Op3
+                    <span class="badge bg-primary rounded-pill">38% margen</span>
+                  </div>
+                  <div class="list-group-item d-flex justify-content-between align-items-center">
+                    Brownie 
+                    <span class="badge bg-warning rounded-pill">35% margen</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card dashboard-card">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Tendencias Mensuales</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Mes</th>
+                        <th>Ventas Totales</th>
+                        <th>Pedidos</th>
+                        <th>Clientes Nuevos</th>
+                        <th>Producto Más Vendido</th>
+                        <th>Crecimiento</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Noviembre 2025</td>
+                        <td>$245.800</td>
+                        <td>48</td>
+                        <td>12</td>
+                        <td>Torta oreo</td>
+                        <td><span class="badge bg-success">+15%</span></td>
+                      </tr>
+                      <tr>
+                        <td>Octubre 2025</td>
+                        <td>$213.500</td>
+                        <td>42</td>
+                        <td>8</td>
+                        <td>Cupcakes Decorados</td>
+                        <td><span class="badge bg-success">+8%</span></td>
+                      </tr>
+                      <tr>
+                        <td>Septiembre 2025</td>
+                        <td>$197.200</td>
+                        <td>39</td>
+                        <td>10</td>
+                        <td>Pie de Limón</td>
+                        <td><span class="badge bg-success">+12%</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="dashboard-perfil" class="dashboard-section d-none">
+        <h2 class="section-title">Mi Perfil</h2>
+        <p>Interfaz para gestionar perfil de usuario...</p>
+      </div>
+
+      <div id="dashboard-configuracion" class="dashboard-section d-none">
+        <h2 class="section-title">Configuración</h2>
+        <p>Interfaz para configurar el sistema...</p>
+      </div>
+    </div>
+  </div>
+
+ 
+
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">Tu Carrito</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItems"></div>
+          <hr>
+          <div class="text-end fw-bold">Total: $<span id="cartTotal">0</span></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Seguir Comprando</button>
+          <button class="btn btn-primary" id="checkoutBtn">Proceder al Pago</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade product-modal" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productModalLabel">Detalles del Producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <img id="modalProductImage" src="" alt="Producto" class="product-image">
+            </div>
+            <div class="col-md-6">
+              <h4 id="modalProductName"></h4>
+              <div class="price-info">
+                <div class="price-unit" id="modalProductPrice"></div>
+                <div class="price-dozen" id="modalProductDozenPrice"></div>
+              </div>
+              <div class="description" id="modalProductDescription"></div>
+              <div class="restrictions" id="modalProductRestrictions"></div>
+              <div class="mt-3">
+                <div class="input-group mb-2">
+                  <span class="input-group-text">Cantidad</span>
+                  <input type="number" min="1" value="1" class="form-control" id="modalProductQty">
+                </div>
+                <button class="btn btn-primary w-100" id="modalAddToCart">Agregar al Carrito</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Selecciona Método de Pago</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="step-indicator">
+            <div class="step completed">
+              <div class="step-number">1</div>
+              <div class="step-label">Carrito</div>
+            </div>
+            <div class="step active">
+              <div class="step-number">2</div>
+              <div class="step-label">Pago</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-label">Confirmación</div>
+            </div>
+          </div>
+         
+          <div class="mb-4">
+            <h6>Resumen del Pedido</h6>
+            <div id="paymentSummary"></div>
+            <div class="d-flex justify-content-between mt-2 fw-bold">
+              <span>Total a pagar:</span>
+              <span id="paymentTotal">$0</span>
+            </div>
+          </div>
+         
+          <h6 class="mb-3">Selecciona tu método de pago:</h6>
+         
+          <div class="payment-options">
+            <div class="payment-method" data-method="transferencia">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-bank payment-icon"></i>
+                <div>
+                  <h6 class="mb-1">Transferencia Bancaria</h6>
+                  <p class="mb-0 small text-muted">Paga mediante transferencia bancaria</p>
+                </div>
+              </div>
+              <div class="payment-details">
+                <p class="small mb-2"><strong>Datos para transferencia:</strong></p>
+                <p class="small mb-1">Banco: Banco estado</p>
+                <p class="small mb-1">Tipo de cuenta: Cuenta rut</p>
+                <p class="small mb-1">Número: +56990970147</p>
+                <p class="small mb-1">RUT: 20.698.204-7</p>
+                <p class="small mb-1">Titular: Oli Cakes </p>
+                <p class="small mb-0 text-info"><i class="bi bi-info-circle me-1"></i>Envía el comprobante por WhatsApp</p>
+              </div>
+            </div>
+           
+            <div class="payment-method" data-method="efectivo">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-cash-coin payment-icon"></i>
+                <div>
+                  <h6 class="mb-1">Efectivo</h6>
+                  <p class="mb-0 small text-muted">Paga en efectivo al retirar</p>
+                </div>
+              </div>
+              <div class="payment-details">
+                <p class="small mb-2"><strong>Información:</strong></p>
+                <p class="small mb-1">Paga en efectivo al momento de retirar tu pedido</p>
+                <p class="small mb-0 text-info"><i class="bi bi-info-circle me-1"></i>Prepara el monto exacto si es posible</p>
+              </div>
+            </div>
+           
+            <div class="payment-method" data-method="tarjeta">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-credit-card payment-icon"></i>
+                <div>
+                  <h6 class="mb-1">Tarjeta (Débito/Crédito)</h6>
+                  <p class="mb-0 small text-muted">Paga con tarjeta de débito o crédito</p>
+                </div>
+              </div>
+              <div class="payment-details">
+                <div class="row g-2 mb-2">
+                  <div class="col-12">
+                    <label class="form-label small">Número de tarjeta</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="1234 5678 9012 3456">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small">Fecha expiración</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="MM/AA">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small">CVV</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="123">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small">Nombre en la tarjeta</label>
+                    <input type="text" class="form-control form-control-sm" placeholder="Como aparece en la tarjeta">
+                  </div>
+                </div>
+                <p class="small mb-0 text-info"><i class="bi bi-info-circle me-1"></i>Pago con datáfono al retirar</p>
+              </div>
+            </div>
+          </div>
+         
+          <div class="alert alert-info mt-3 small">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Importante:</strong> Tu pedido se confirmará una vez que se verifique el pago. Para transferencias, envía el comprobante por WhatsApp.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="confirmPaymentBtn" disabled>
+            Confirmar Pago
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade confirmation-modal" id="confirmationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">¡Pedido Confirmado!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+          <p class="mt-3">Tu pedido ha sido procesado correctamente. Te contactaremos pronto para coordinar la entrega.</p>
+          <div id="confirmationDetails"></div>
+          <p class="text-muted mt-3">Número de pedido: <strong id="orderNumber"></strong></p>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">
+            <i class="bi bi-cake2 feature-icon"></i>
+            <span class="logo-text ms-2">OliCakes - Acceso Empleados</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-6 d-none d-md-block">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1089&q=80"
+                   alt="Pastelería OliCakes" class="img-fluid h-100 w-100" style="object-fit: cover; border-radius: 0 0 0 1rem;" />
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+              <div class="p-4 w-100">
+                <h5 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px; color: #495057;">Sistema de Gestión Interno</h5>
+               
+                <form id="loginForm">
+                  <div class="mb-3">
+                    <label for="loginCorreo" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="loginCorreo" placeholder="Ingresa tu correo electrónico" required>
+                  </div>
+
+                  <div class="mb-3" id="rolOptions" style="display: none;">
+                    <label class="form-label">Tipo de Usuario:</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                      <input type="radio" class="btn-check" name="rol" id="rol-empleado" value="empleado" checked>
+                      <label class="btn role-btn" for="rol-empleado">Empleado</label>
+
+                      <input type="radio" class="btn-check" name="rol" id="rol-empleador" value="empleador">
+                      <label class="btn role-btn" for="rol-empleador">Empleador</label>
+
+                      <input type="radio" class="btn-check" name="rol" id="rol-admin" value="admin">
+                      <label class="btn role-btn" for="rol-admin">Administrador</label>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="loginContrasena" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="loginContrasena" placeholder="Ingresa tu contraseña" required>
+                  </div>
+
+                  <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="recordarUsuario">
+                    <label class="form-check-label" for="recordarUsuario">
+                      Recordar usuario
+                    </label>
+                  </div>
+                  <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg">Iniciar Sesión</button>
+                  </div>
+
+                  <div class="text-center">
+                    <p class="small text-muted mb-2">Acceso rápido para demo:</p>
+                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                      <button type="button" class="btn btn-sm btn-outline-secondary" onclick="accesoRapido('empleado')">Empleado</button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" onclick="accesoRapido('empleador')">Empleador</button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" onclick="accesoRapido('admin')">Admin</button>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between mt-3">
+                    <a class="small text-muted" href="#!">¿Olvidaste tu contraseña?</a>
+                    <a class="small text-muted" href="#!">Política de privacidad</a>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="toast-container"></div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+   
+    const productos = [
+      {
+        id:1, 
+        nombre:'Cupcakes Normales', 
+        precio:1500, 
+        
+        imagen:'https://i.pinimg.com/736x/71/0f/e4/710fe4f3f9ae58e27b7dcf33b00d1521.jpg', 
+        restricciones: [],
+        descripcion: 'Deliciosos cupcakes, esponjosos y con un sabor irresistible. Perfectos para cualquier ocasión. Hechos con ingredientes de buena calidad y mucho amor.'
+      },
+      {
+        id:2, 
+        nombre:'Cupcakes Rellenos', 
+        precio:2500, 
+       
+        imagen:'https://alusweet.com/cdn/shop/articles/freepik__closeup-shot-of-a-realistic-chocolate-cupcake-with__39242.jpg?v=1754320940&amp;width=1100', 
+        restricciones: [],
+        descripcion: 'Nuestros cupcakes rellenos son esponjosos. Con un delicioso relleno cremoso en su interior que complementa perfectamente el sabor del cupcake.'
+      },
+      {
+        id:3, 
+        nombre:'Cupcakes Decorados', 
+        precio:3500, 
+
+        imagen:'https://i.pinimg.com/736x/8a/e2/3f/8ae23f4ef8b05c10a00a44b9610b6cf7.jpg', 
+        restricciones: [],
+        descripcion: 'Cupcakes artísticamente decorados con diseños personalizados. Perfectos para celebraciones especiales donde quieres sorprender a tus invitados.'
+      },
+      {
+        id:4, 
+        nombre:'Pie de Limón', 
+        precio:9500, 
+        imagen:'https://c8.alamy.com/compit/d3ee8a/lemon-meringue-pie-dessert-tradizionale-d3ee8a.jpg', 
+        restricciones: [],
+        descripcion: 'Nuestro clásico pie de limón con una base crujiente, relleno cremoso de limón y un merengue perfectamente dorado. Un equilibrio perfecto entre dulce y ácido.Adaptados a diferentes restricciones alimentarias'
+      },
+      {
+        id:5, 
+        nombre:'Pizza Brownie', 
+        precio:12000, 
+        imagen:'https://i.pinimg.com/736x/64/42/6d/64426d840a5c429eefdfe396b4f47870.jpg', 
+        restricciones: [],
+        descripcion: 'Una deliciosa combinación entre brownie y pizza. Base de brownie húmedo y chocolatoso, cubierta con tus toppings favoritos. Ideal para compartir.'
+      },
+      {
+        id:6, 
+        nombre:'Torta Oreo', 
+        precio:16500, 
+        imagen:'https://i.pinimg.com/236x/27/13/bb/2713bb7d92d892614ebf423a97d855e0.jpg', 
+        restricciones: [],
+        descripcion: 'Torta cremosa con el auténtico sabor de las galletas Oreo. Base de galletas Oreo, crema de Oreo y trozos de galleta. Un clásico moderno.'
+      },
+      {
+        id:7, 
+        nombre:'Mini Pie', 
+        precio:7000, 
+        imagen:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAZM7lMs3iisUKjN1DenL_3JGxzCVivv2uWc6pDw62SVNAr60J8jfiL0jEsuOx0OBvCMk&amp;usqp=CAU', 
+        restricciones: [],
+        descripcion: 'Nuestros mini pies individuales son perfectos para cuando quieres algo dulce pero no demasiado.Adaptados a diferentes restricciones alimentarias'
+      },
+      {
+        id:8, 
+        nombre:'12 Galletitas Brownie', 
+        precio:7000, 
+        imagen:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAyPgIdt6_i7k_c_O7c01in79lEfwvIEEsLkC71fdPaM9Mb_9prmhfkcZkYXgstd_MurI&amp;usqp=CAU', 
+        restricciones: [],
+        descripcion: 'Galletas con la textura y sabor de un brownie, crujientes por fuera y suaves por dentro. El equilibrio perfecto entre galleta y brownie en cada bocado.Adaptados a diferentes restricciones alimentarias'
+      },
+      {
+        id:9, 
+        nombre:'Brownie', 
+        precio:12000, 
+        imagen:'https://cdn.pauladeen.com/wp-content/uploads/2023/02/06163517/Brownie-Cake.png', 
+        restricciones: [],
+        descripcion: 'Nuestro brownie clásico, húmedo, chocolatoso y con una textura perfecta. Con trozos de nuez para darle ese toque crujiente que tanto te gusta.Adaptados a diferentes restricciones alimentarias'
+      },
+      {
+        id:11, 
+        nombre:'Cajita Armable', 
+        precio:13000, 
+        imagen:'https://http2.mlstatic.com/D_NQ_NP_711567-MLA72143486794_102023-O.webp', 
+        restricciones: [],
+        descripcion: 'Una experiencia dulce interactiva. Cajita que puedes armar a tu gusto con nuestra selección de productos. Perfecta como regalo.'
+      },
+      {
+        id:12, 
+        nombre:'Cajita Sorpresa OP1', 
+        precio:15000, 
+        imagen:'https://i.pinimg.com/736x/0a/85/23/0a8523b8533db5326fb0896fd930fa4a.jpg', 
+        restricciones: [],
+        descripcion: 'Opción 1 de nuestra cajita sorpresa. Contiene una selección especial de productos que varía según temporada. Siempre una grata sorpresa.'
+      },
+      {
+        id:13, 
+        nombre:'Cajita Sorpresa OP2', 
+        precio:20000, 
+        imagen:'https://i.pinimg.com/236x/48/e9/4e/48e94eccfb907f4cc870cf9cc0cd57c6.jpg', 
+        restricciones: [],
+        descripcion: 'Opción 2 de nuestra cajita sorpresa. Con mayor variedad. Ideal para ocasiones especiales o para consentir a alguien.'
+      },
+      {
+        id:14, 
+        nombre:'Cajita Sorpresa OP3', 
+        precio:25000, 
+        imagen:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlfGOolxVieadoFnyDpbHuM6XkSYSO75I0HQ&amp;s', 
+        restricciones: [],
+        descripcion: 'Opción 3 de nuestra cajita sorpresa. Esta contiene mas productos. Una experiencia para compartir o dar en fechas especiales.'
+      },
+      {
+        id:15, 
+        nombre:'Muffins Veganos', 
+        precio:3000, 
+        imagen:'https://cdn0.recetasgratis.net/es/posts/8/9/7/cupcakes_veganos_de_manzana_60798_600.jpg', 
+        restricciones: ['sin-lactosa'],
+        descripcion: 'Muffins elaborados 100% con ingredientes de origen vegetal. Esponjosos, sabrosos y respetuosos con todos los estilos de vida. Perfectos para desayunos o meriendas.'
+      },
+      {
+        id:16, 
+        nombre:'Caja Cupcakes Especiales', 
+        precio:9000, 
+        imagen:'https://i.pinimg.com/564x/23/3b/e3/233be32fcf14e361e21474267438048b.jpg', 
+        restricciones: [],
+        descripcion: 'Selección de cupcakes adaptados a diferentes restricciones alimentarias: sin lactosa, sin gluten, sin azúcar o sin frutos secos. Consulta por las opciones disponibles.'
+      },
+     
+      
+      
+      {
+        id:19, 
+        nombre:'Cupcakes Sin Gluten', 
+        precio:4000, 
+        imagen:'https://www.calgiant.com/wp-content/uploads/2021/08/cg-gluten-free-lemon-cupcakes-24-1.png', 
+        restricciones: ['sin-gluten'],
+        descripcion: 'Cupcakes elaborados con harinas alternativas sin gluten. Ideales para celíacos o quienes prefieren evitar el gluten sin sacrificar sabor ni textura.'
+      },
+
+      {
+        id:21, 
+        nombre:'Galletas Sin Frutos Secos', 
+        precio:7000, 
+        imagen:'https://i.pinimg.com/736x/e9/1a/4c/e91a4ce4975b9f753c7c598ff7b84cb0.jpg', 
+        restricciones: ['sin-frutos-secos'],
+        descripcion: 'Galletas elaboradas sin ningún tipo de fruto seco, ideales para personas con alergias. Disponibles en varios sabores, todas igual de deliciosas.'
+      }
+    ];
+
+    
+    const stockProductos = [
+      {id: 18, nombre: 'Torta oreo', categoria: 'Tortas', restricciones: ['sin-lactosa'], stock: 15, stockMinimo: 5, estado: 'Disponible'},
+      {id: 19, nombre: 'Cupcakes Sin Gluten', categoria: 'Cupcakes', restricciones: ['sin-gluten'], stock: 8, stockMinimo: 10, estado: 'Stock Bajo'},
+      {id: 20, nombre: 'Brownie', categoria: 'Brownies', restricciones: ['diabetico'], stock: 12, stockMinimo: 5, estado: 'Disponible'},
+      {id: 21, nombre: 'Galletas Sin Frutos Secos', categoria: 'Galletas', restricciones: ['sin-frutos-secos'], stock: 0, stockMinimo: 8, estado: 'Sin Stock'},
+      {id: 15, nombre: 'Muffins Veganos', categoria: 'Muffins', restricciones: ['sin-lactosa'], stock: 6, stockMinimo: 5, estado: 'Disponible'}
+    ];
+
+    
+    const CART_KEY = 'olicakes_cart_v1';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    let selectedPaymentMethod = null;
+    let currentUser = null;
+
+  
+    const dominiosPermitidos = ['virginiogomez.cl', 'olicakes.com'];
+
+    
+    function validarCorreo(correo) {
+      if (!correo) return false;
+      const dominio = correo.split('@')[1];
+      return dominiosPermitidos.includes(dominio);
+    }
+
+    
+    function obtenerEtiquetasRestricciones(restricciones) {
+      if (!restricciones || restricciones.length === 0) return '';
+      
+      const etiquetas = {
+        'sin-lactosa': {texto: 'Sin Lactosa', clase: 'sin-lactosa'},
+        'sin-gluten': {texto: 'Sin Gluten', clase: 'sin-gluten'},
+        'diabetico': {texto: 'Para Diabéticos', clase: 'diabetico'},
+        'sin-frutos-secos': {texto: 'Sin Frutos Secos', clase: 'sin-frutos-secos'}
+      };
+      
+      return restricciones.map(r => 
+        `<span class="etiqueta-restriccion ${etiquetas[r].clase}">${etiquetas[r].texto}</span>`
+      ).join('');
+    }
+
+   
+    function showProductDetails(id) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto) return;
+      
+      
+      document.getElementById('modalProductName').textContent = producto.nombre;
+      document.getElementById('modalProductImage').src = producto.imagen;
+      document.getElementById('modalProductImage').alt = producto.nombre;
+      document.getElementById('modalProductDescription').textContent = producto.descripcion;
+      
+      
+      document.getElementById('modalProductPrice').textContent = `$${producto.precio.toLocaleString('es-CL')}`;
+      
+      
+      const dozenPriceElement = document.getElementById('modalProductDozenPrice');
+      if (producto.precioDocena) {
+        dozenPriceElement.textContent = `Precio por docena: $${producto.precioDocena.toLocaleString('es-CL')}`;
+        dozenPriceElement.style.display = 'block';
+      } else {
+        dozenPriceElement.style.display = 'none';
+      }
+      
+      
+      const restrictionsElement = document.getElementById('modalProductRestrictions');
+      restrictionsElement.innerHTML = obtenerEtiquetasRestricciones(producto.restricciones);
+      
+      
+      document.getElementById('modalAddToCart').onclick = function() {
+        const qty = parseInt(document.getElementById('modalProductQty').value) || 1;
+        addToCart(producto.id, qty);
+        
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+        modal.hide();
+        
+        
+        showToast(`${producto.nombre} agregado al carrito`, 'success');
+      };
+      
+      
+      const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+      productModal.show();
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+      updateCartBadge();
+    }
+
+    function addToCart(id, qty = 1) {
+      const p = productos.find(x => x.id === id);
+      if (!p) return;
+     
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({id: p.id, nombre: p.nombre, precio: p.precio, qty});
+      }
+      saveCart();
+      showToast(`${p.nombre} agregado al carrito`, 'success');
+    }
+
+    function changeQty(id, qty) {
+      cart = cart.map(i => i.id === id ? {...i, qty: Math.max(0, qty)} : i).filter(i => i.qty > 0);
+      saveCart();
+    }
+
+    function removeFromCart(id) {
+      const item = cart.find(i => i.id === id);
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      if (item) {
+        showToast(`${item.nombre} eliminado del carrito`, 'warning');
+      }
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function cartTotal() {
+      return cart.reduce((s, i) => s + i.precio * i.qty, 0);
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      if (!container) return;
+     
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center">Tu carrito está vacío.</p>';
+        document.getElementById('cartTotal').innerText = '0';
+        return;
+      }
+     
+      container.innerHTML = cart.map(item => `
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div>
+            <strong>${item.nombre}</strong><br>
+            <small>${item.qty} × $${item.precio.toLocaleString('es-CL')}</small>
+          </div>
+          <div class="d-flex align-items-center">
+            <span class="me-3">$${(item.precio * item.qty).toLocaleString('es-CL')}</span>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" onclick="changeQty(${item.id}, ${item.qty - 1})">-</button>
+              <button class="btn btn-outline-secondary" disabled>${item.qty}</button>
+              <button class="btn btn-outline-secondary" onclick="changeQty(${item.id}, ${item.qty + 1})">+</button>
+            </div>
+            <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeFromCart(${item.id})">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+     
+      document.getElementById('cartTotal').textContent = cartTotal().toLocaleString('es-CL');
+    }
+
+    
+    function renderProductos() {
+      const grid = document.getElementById('productosGrid');
+      grid.innerHTML = productos.map(p => `
+        <div class="col-md-4 col-sm-6 fade-in">
+          <div class="card product-card h-100">
+            <img src="${p.imagen}" alt="${p.nombre}" class="card-img-top product-img" style="cursor: pointer;" onclick="showProductDetails(${p.id})">
+            <div class="card-body compact-padding d-flex flex-column">
+              <h5 class="card-title product-title" onclick="showProductDetails(${p.id})">${p.nombre}</h5>
+              <div class="mb-2">
+                ${obtenerEtiquetasRestricciones(p.restricciones)}
+              </div>
+              <p class="card-text flex-grow-1 compact-text">${p.descripcion.substring(0, 100)}...</p>
+              <div class="mt-auto">
+                <p class="fw-bold text-primary mb-1">$${p.precio.toLocaleString('es-CL')}</p>
+                ${p.precioDocena ? `<p class="small text-muted mb-1">Docena: $${p.precioDocena.toLocaleString('es-CL')}</p>` : ''}
+                <div class="input-group input-group-sm mb-2">
+                  <span class="input-group-text">Cant.</span>
+                  <input type="number" min="1" value="1" class="form-control qty-input" id="q_${p.id}">
+                </div>
+                <div class="d-flex gap-1">
+                  <button class="btn btn-outline-primary btn-sm add-to-cart flex-grow-1"
+                          onclick="addFromUI(${p.id})">Agregar</button>
+                  <button class="btn btn-outline-secondary btn-sm"
+                          onclick="showProductDetails(${p.id})">
+                    <i class="bi bi-info-circle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addFromUI(id) {
+      const q = parseInt(document.getElementById('q_' + id).value || 1);
+      addToCart(id, q);
+     
+      
+      const btn = document.querySelector(`button[onclick="addFromUI(${id})"]`);
+      const originalText = btn.textContent;
+      btn.textContent = "Agregado ✓";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1500);
+    }
+
+    
+    function showToast(message, type = 'info') {
+      const toastContainer = document.querySelector('.toast-container');
+      const toastId = 'toast-' + Date.now();
+     
+      const toast = document.createElement('div');
+      toast.className = `toast custom-toast align-items-center border-0 ${type === 'success' ? 'border-success' : type === 'warning' ? 'border-warning' : 'border-primary'}`;
+      toast.setAttribute('id', toastId);
+      toast.setAttribute('role', 'alert');
+      toast.setAttribute('aria-live', 'assertive');
+      toast.setAttribute('aria-atomic', 'true');
+     
+      toast.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body">
+            ${message}
+          </div>
+          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      `;
+     
+      toastContainer.appendChild(toast);
+      const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+      bsToast.show();
+     
+      
+      toast.addEventListener('hidden.bs.toast', () => {
+        toast.remove();
+      });
+    }
+
+    
+    function showPaymentModal() {
+      if (cart.length === 0) {
+        showToast('Tu carrito está vacío', 'warning');
+        return;
+      }
+     
+      
+      const paymentSummary = document.getElementById('paymentSummary');
+      paymentSummary.innerHTML = cart.map(item => `
+        <div class="d-flex justify-content-between small">
+          <span>${item.nombre} (${item.qty})</span>
+          <span>$${(item.precio * item.qty).toLocaleString('es-CL')}</span>
+        </div>
+      `).join('');
+     
+      document.getElementById('paymentTotal').textContent = `$${cartTotal().toLocaleString('es-CL')}`;
+     
+      
+      selectedPaymentMethod = null;
+      document.querySelectorAll('.payment-method').forEach(method => {
+        method.classList.remove('selected');
+      });
+      document.getElementById('confirmPaymentBtn').disabled = true;
+     
+      
+      const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+      paymentModal.show();
+    }
+
+    
+    document.getElementById('checkoutBtn').addEventListener('click', showPaymentModal);
+
+    document.getElementById('confirmPaymentBtn').addEventListener('click', async () => {
+      if (!selectedPaymentMethod) {
+        showToast('Por favor selecciona un método de pago', 'warning');
+        return;
+      }
+     
+      try {
+        
+        const confirmBtn = document.getElementById('confirmPaymentBtn');
+        const originalText = confirmBtn.innerHTML;
+        confirmBtn.innerHTML = '<span class="loading"></span> Procesando...';
+        confirmBtn.disabled = true;
+       
+        
+        await new Promise(resolve => setTimeout(resolve, 1500));
+       
+        
+        const payload = {
+          items: cart,
+          total: cartTotal(),
+          paymentMethod: selectedPaymentMethod,
+          orderNumber: 'OLI-' + Date.now().toString().slice(-6)
+        };
+       
+        console.log('Enviando pedido (simulado):', payload);
+       
+        
+        const confirmationDetails = document.getElementById('confirmationDetails');
+        const paymentMethodNames = {
+          'transferencia': 'Transferencia Bancaria',
+          'efectivo': 'Efectivo',
+          'tarjeta': 'Tarjeta (Débito/Crédito)'
+        };
+       
+        confirmationDetails.innerHTML = `
+          <div class="text-start small">
+            <p class="mb-1"><strong>Método de pago:</strong> ${paymentMethodNames[selectedPaymentMethod]}</p>
+            <p class="mb-0"><strong>Total pagado:</strong> $${cartTotal().toLocaleString('es-CL')}</p>
+          </div>
+        `;
+       
+        
+        document.getElementById('orderNumber').textContent = payload.orderNumber;
+        const confirmationModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+        confirmationModal.show();
+       
+        
+        clearCart();
+       
+        
+        const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+        paymentModal.hide();
+       
+        
+        confirmBtn.innerHTML = originalText;
+        confirmBtn.disabled = false;
+       
+      } catch(e) {
+        console.error(e);
+        showToast('Error en el procesamiento del pedido', 'warning');
+       
+        
+        const confirmBtn = document.getElementById('confirmPaymentBtn');
+        confirmBtn.innerHTML = 'Confirmar Pago';
+        confirmBtn.disabled = false;
+      }
+    });
+
+    
+    function accesoRapido(rol) {
+      const usuarios = {
+        'empleado': { usuario: 'alexa.perez@virginiogomez.cl', nombre: 'Alexa Perez', rol: 'empleado' },
+        'empleado': { usuario: 'javier.avila2@virginiogomez.cl', nombre: 'Javier Avila', rol: 'empleado' },
+        'empleador': { usuario: 'cristobal.cid1@virginiogomez.cl', nombre: 'Cristobal Cid', rol: 'empleador' },
+        'admin': { usuario: 'admin@olicakes.com', nombre: 'Administrador', rol: 'admin' },
+        'admin': { usuario: 'manuel.tornel@virginiogomez.cl', nombre: 'Administrador',
+         rol: 'admin' } };
+     
+      document.getElementById('loginCorreo').value = usuarios[rol].usuario;
+      document.getElementById('loginContrasena').value = 'password';
+      document.getElementById('rolOptions').style.display = 'block'; 
+
+      
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`label[for="rol-${rol}"]`).classList.add('active');
+
+      
+      setTimeout(() => {
+        loginUser(usuarios[rol]);
+      }, 500);
+    }
+   
+    function loginUser(userData) {
+      const correo = document.getElementById('loginCorreo').value;
+
+      if (!validarCorreo(correo)) {
+        showToast('Correo electrónico no válido', 'warning');
+        return;
+      }
+
+      currentUser = userData;
+
+      
+      localStorage.setItem('olicakes_current_user', JSON.stringify(userData));
+
+      
+      const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+      loginModal.hide();
+
+     
+      showEmployeeView();
+
+      
+      showToast(`Bienvenido/a ${userData.nombre} (${userData.rol})`, 'success');
+    }
+   
+    function showEmployeeView() {
+      
+      document.getElementById('mainContent').style.display = 'none';
+      document.getElementById('mainNavbar').classList.add('d-none');
+     
+      
+      document.getElementById('employeeNavbar').classList.remove('d-none');
+      document.getElementById('dashboardContent').style.display = 'block';
+     
+      
+      document.getElementById('currentUser').textContent = currentUser.nombre;
+      document.getElementById('userWelcome').textContent = `Bienvenido/a, ${currentUser.nombre}`;
+     
+      
+      const adminItems = document.querySelectorAll('.admin-only-item');
+      if (currentUser.rol === 'admin') {
+        adminItems.forEach(item => item.classList.remove('d-none'));
+        
+        cargarStock();
+      } else {
+        adminItems.forEach(item => item.classList.add('d-none'));
+      }
+     
+      
+      showDashboard('inicio');
+    }
+   
+    function showDashboard(section) {
+      
+      if ((section === 'stock' || section === 'ventas') && currentUser.rol !== 'admin') {
+        showToast('No tienes permisos para acceder a esta sección', 'warning');
+        return;
+      }
+     
+      
+      document.querySelectorAll('.dashboard-section').forEach(sec => {
+        sec.classList.add('d-none');
+      });
+     
+      
+      document.getElementById(`dashboard-${section}`).classList.remove('d-none');
+     
+      
+      document.querySelectorAll('#employeeNavbar .nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+     
+      
+      const activeLink = document.querySelector(`#employeeNavbar .nav-link[onclick="showDashboard('${section}')"]`);
+      if (activeLink) {
+        activeLink.classList.add('active');
+      }
+    }
+   
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('olicakes_current_user');
+     
+      
+      document.getElementById('mainContent').style.display = 'block';
+      document.getElementById('mainNavbar').classList.remove('d-none');
+      document.getElementById('employeeNavbar').classList.add('d-none');
+      document.getElementById('dashboardContent').style.display = 'none';
+     
+      showToast('Sesión cerrada correctamente', 'info');
+    }
+
+  
+    function cargarStock() {
+      const tablaStock = document.getElementById('tablaStock');
+      const alertasStock = document.getElementById('alertasStock');
+      
+      if (!tablaStock || !alertasStock) return;
+      
+      
+      tablaStock.innerHTML = '';
+      alertasStock.innerHTML = '';
+      
+      let alertasHTML = '';
+      
+      stockProductos.forEach(producto => {
+        const filaClase = producto.stock === 0 ? 'stock-out' : (producto.stock < producto.stockMinimo ? 'stock-low' : '');
+        const estadoBadge = producto.stock === 0 ? 'bg-danger' : (producto.stock < producto.stockMinimo ? 'bg-warning' : 'bg-success');
+        const estadoTexto = producto.stock === 0 ? 'Sin Stock' : (producto.stock < producto.stockMinimo ? 'Stock Bajo' : 'Disponible');
+        
+        
+        tablaStock.innerHTML += `
+          <tr class="${filaClase}">
+            <td>PROD-${producto.id.toString().padStart(3, '0')}</td>
+            <td>${producto.nombre}</td>
+            <td>${producto.categoria}</td>
+            <td>${obtenerEtiquetasRestricciones(producto.restricciones)}</td>
+            <td>${producto.stock} und</td>
+            <td>${producto.stockMinimo} und</td>
+            <td><span class="badge ${estadoBadge}">${estadoTexto}</span></td>
+            <td>${new Date().toLocaleDateString('es-CL')}</td>
+            <td class="table-actions">
+              <button class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-down-up"></i></button>
+            </td>
+          </tr>
+        `;
+        
+        
+        if (producto.stock === 0) {
+          alertasHTML += `
+            <div class="alert alert-danger">
+              <i class="bi bi-exclamation-octagon me-2"></i>
+              <strong>${producto.nombre}:</strong> Sin stock (${producto.stock} und de ${producto.stockMinimo} und mínimo)
+            </div>
+          `;
+        } else if (producto.stock < producto.stockMinimo) {
+          alertasHTML += `
+            <div class="alert alert-warning">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              <strong>${producto.nombre}:</strong> Stock bajo (${producto.stock} und de ${producto.stockMinimo} und mínimo)
+            </div>
+          `;
+        }
+      });
+      
+      alertasStock.innerHTML = alertasHTML || '<p class="text-muted text-center">No hay alertas de stock.</p>';
+    }
+   
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const correo = document.getElementById('loginCorreo').value;
+      const contrasena = document.getElementById('loginContrasena').value;
+      const rol = document.querySelector('input[name="rol"]:checked').value;
+      const recordar = document.getElementById('recordarUsuario').checked;
+
+      
+      if (correo && contrasena && validarCorreo(correo)) {
+        
+        const userData = {
+          usuario: correo,
+          nombre: correo.split('@')[0].toUpperCase(),
+          rol: rol,
+          fechaLogin: new Date().toISOString()
+        };
+
+        loginUser(userData);
+      } else {
+        showToast('Por favor, ingrese un correo electrónico válido y contraseña', 'warning');
+      }
+    });
+
+   
+    document.getElementById('pedidoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Solicitud de pedido enviada. Nos contactaremos contigo pronto.', 'success');
+      e.target.reset();
+    });
+
+    
+    function checkScroll() {
+      const elements = document.querySelectorAll('.fade-in');
+      elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+       
+        if(position < screenPosition) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      renderProductos();
+      renderCart();
+      updateCartBadge();
+      checkScroll(); 
+      
+      window.addEventListener('scroll', checkScroll);
+     
+     
+      const dateInput = document.querySelector('#contacto input[type="date"]');
+      const today = new Date();
+      const minDate = new Date(today);
+      minDate.setDate(today.getDate() + 2);
+      dateInput.min = minDate.toISOString().split('T')[0];
+     
+      
+      const savedUser = localStorage.getItem('olicakes_current_user');
+      if (savedUser) {
+        const userData = JSON.parse(savedUser);
+        loginUser(userData);
+      }
+     
+      
+      const savedLogin = localStorage.getItem('olicakes_user');
+      if (savedLogin) {
+        const userData = JSON.parse(savedLogin);
+        document.getElementById('loginCorreo').value = userData.usuario;
+        document.getElementById('recordarUsuario').checked = true;
+      }
+     
+      document.getElementById('loginCorreo').addEventListener('input', function() {
+        const correo = this.value;
+        const rolOptions = document.getElementById('rolOptions');
+
+        if (validarCorreo(correo)) {
+          rolOptions.style.display = 'block';
+        } else {
+          rolOptions.style.display = 'none';
+        }
+      });
+     
+      
+      document.querySelectorAll('.payment-method').forEach(method => {
+        method.addEventListener('click', function() {
+          
+          document.querySelectorAll('.payment-method').forEach(m => {
+            m.classList.remove('selected');
+          });
+         
+          
+          this.classList.add('selected');
+          selectedPaymentMethod = this.getAttribute('data-method');
+          document.getElementById('confirmPaymentBtn').disabled = false;
+        });
+      });
+    });
+
+   
+    window.addToCart = addToCart;
+    window.changeQty = changeQty;
+    window.removeFromCart = removeFromCart;
+    window.clearCart = clearCart;
+    window.addFromUI = addFromUI;
+    window.accesoRapido = accesoRapido;
+    window.showDashboard = showDashboard;
+    window.logout = logout;
+    window.showProductDetails = showProductDetails;
+  </script>
+</body>
+</html>
